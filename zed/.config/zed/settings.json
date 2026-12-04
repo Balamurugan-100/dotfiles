@@ -28,6 +28,11 @@
     "mode": "subtle"
   },
 "agent": {
+  "commit_message_model": {
+   "provider": "ollama",
+   "model": "qwen3.5:9b",
+   "enable_thinking": false
+  },
   "dock": "right",
   "sidebar_side": "right",
   "show_turn_stats": true,
@@ -71,7 +76,7 @@
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "Duskfox - blurred"
+    "dark": "Catppuccin Mocha"
   },
   "agent_servers": {
     "antigravity-acp": {

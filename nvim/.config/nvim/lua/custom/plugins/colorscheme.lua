@@ -1,5 +1,5 @@
 require('tokyonight').setup {
-  transparent = true,
+  transparent = false,
   style = 'night',
   styles = {
     sidebars = 'transparent',
@@ -7,7 +7,7 @@ require('tokyonight').setup {
   },
 }
 
-vim.cmd.colorscheme 'tokyonight-night'
+vim.cmd.colorscheme 'tokyonight-moon'
 
 require('todo-comments').setup {
   signs = false,
