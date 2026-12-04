@@ -62,7 +62,7 @@ remove_if_not_symlink "$HOME/.gitconfig"
 remove_if_not_symlink "$HOME/.gitignore_global"
 remove_if_not_symlink "$HOME/.tmux.conf"
 # .config directory symlinks
-for dir in nvim kitty tmux lazygit mise btop zed atuin oh-my-posh hypr wayle vicinae zen; do
+for dir in nvim kitty tmux rex lazygit mise btop zed atuin oh-my-posh hypr wayle vicinae zen; do
     remove_if_not_symlink "$HOME/.config/$dir"
 done
 
@@ -86,12 +86,12 @@ info "Stowing packages..."
 # so they all stow into $HOME.
 if [[ "$(uname)" == "Darwin" ]]; then
     packages=(
-        aerospace nvim kitty tmux lazygit mise btop
+        aerospace nvim kitty tmux rex lazygit mise btop
         zed atuin oh-my-posh zsh git opencode
     )
 else
     packages=(
-        nvim kitty tmux lazygit mise btop
+        nvim kitty tmux rex lazygit mise btop
         zed atuin oh-my-posh
         zsh git hypr wayle vicinae opencode
     )
