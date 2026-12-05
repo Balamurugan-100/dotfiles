@@ -1,16 +1,17 @@
 {
+  "markdown_preview": {
+    "code_font_family": "Hiragino Sans GB"
+  },
+  "ui_font_family": "Apple Color Emoji",
   "outline_panel": {
     "button": false
-  },
-  "active_pane_modifiers": {
-    "inactive_opacity": 0.9
   },
   "diff_view_style": "split",
   "cli_default_open_behavior": "existing_window",
   "session": {
     "trust_all_worktrees": true
   },
-  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_family": "Apple Color Emoji",
   "terminal": {
     "font_family": "FiraCode Nerd Font Mono",
     "dock": "right"
@@ -25,37 +26,8 @@
   },
   "edit_predictions": {
     "provider": "zed",
-    "mode": "subtle"
+    "mode": "eager"
   },
-"agent": {
-  "commit_message_model": {
-   "provider": "ollama",
-   "model": "qwen3.5:9b",
-   "enable_thinking": false
-  },
-  "dock": "right",
-  "sidebar_side": "right",
-  "show_turn_stats": true,
-  "single_file_review": true,
-  "tool_permissions": {
-   "default": "confirm",
-   "tools": {}
-  },
-  "enabled": true,
-  "default_model": {
-    "provider": "google",
-    "model": "gemini-2.5-flash"
-  },
-  "model_parameters": [],
-  "providers": [
-    {
-      "name": "opencode",
-      "type": "acp",
-      "command": "opencode",
-      "args": ["acp"]
-    }
-  ]
-},
   "preview_tabs": {
     "enabled": false
   },
@@ -65,36 +37,21 @@
     }
   },
   "vim_mode": true,
+  "relative_line_numbers": "enabled",
+  "buffer_line_height": "comfortable",
+  "cursor_blink": false,
+  "scroll_beyond_last_line": "one_page",
   "icon_theme": {
     "mode": "light",
     "light": "Material Icon Theme",
     "dark": "Material Icon Theme"
   },
   "base_keymap": "VSCode",
-  "ui_font_size": 19.0,
-  "buffer_font_size": 24.0,
+  "ui_font_size": 16.0,
+  "buffer_font_size": 20.0,
   "theme": {
     "mode": "system",
     "light": "One Light",
     "dark": "Catppuccin Mocha"
   },
-  "agent_servers": {
-    "antigravity-acp": {
-      "favorite_config_option_values": {
-        "model": [
-          "gemini-3.1-pro-low"
-        ]
-      },
-      "default_config_options": {
-        "model": "gemini-3.7-flash-high",
-        "mode": "yolo"
-      },
-      "type": "registry"
-    },
-    "OpenCode": {
-      "type": "custom",
-      "command": "opencode",
-      "args": ["acp"]
-    }
-  }
 }
