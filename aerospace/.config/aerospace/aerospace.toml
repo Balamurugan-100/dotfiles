@@ -26,6 +26,11 @@ outer.bottom     = 0
 outer.top        = 0
 outer.right      = 0
 
+# Disable tiling: float all windows by default (no automatic tiling)
+[[on-window-detected]]
+check-further-callbacks = true
+run = 'layout floating'
+
 [mode.main.binding]
 # ── Window Actions ───────────────────────────────────────────────────────────
 alt-f           = 'fullscreen'
