@@ -21,6 +21,7 @@ hl.monitor({
 -- ── Environment Variables ──────────────────────────────────────────
 local home = os.getenv("HOME") or "/home/kaizen"
 hl.env("PATH", home .. "/.local/bin:" .. (os.getenv("PATH") or ""))
+hl.env("GTK_USE_PORTAL", "1")
 
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
@@ -146,51 +147,36 @@ end)
 local mainMod = "SUPER"
 
 local terminal     = "kitty"
-local browser      = home .. "/.local/bin/zen"
-local filemanager  = "nautilus"
-local filemgr_cli  = "kitty -e yazi"
-local editor_gui   = "zed"
-local editor_cli   = "kitty -e nvim"
-local ai_agent     = "kitty -e opencode"
 
 local launcher     = "vicinae toggle"
 local clipboard    = "vicinae cmd launch clipboard:history"
 local emoji_picker = "vicinae cmd launch core:search-emojis"
-local file_search  = "vicinae cmd launch files:search"
-local win_switcher = "vicinae cmd launch wm:switch-windows"
 local nightlight   = home .. "/.config/hypr/scripts/toggle_nightlight.sh"
-local wayle_toggle = home .. "/.local/bin/wayle panel toggle"
 
 -- Applications Binds
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(clipboard))
 hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd(emoji_picker))
-hl.bind("ALT + Tab", hl.dsp.exec_cmd(win_switcher))
-hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd(win_switcher))
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(file_search))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(filemanager))
-hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(filemgr_cli))
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(editor_gui))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(editor_cli))
-hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(ai_agent))
+local cycle_window = home .. "/.config/hypr/scripts/cycle_window.sh"
+hl.bind("ALT + Tab", hl.dsp.exec_cmd(cycle_window .. " next"))
+hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd(cycle_window .. " prev"))
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(cycle_window .. " next"))
+hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.exec_cmd(cycle_window .. " prev"))
 hl.bind(mainMod .. " + CTRL + N", hl.dsp.exec_cmd(nightlight))
 hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd(home .. "/.local/bin/wayle-settings"))
 
--- Topbar Menubar Toggle (Super + Shift + B)
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(wayle_toggle))
-
 -- Window Management
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + P", hl.dsp.window.pin({ action = "toggle" }))
-hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("hyprctl dispatch exit"))
+hl.bind(mainMod .. " + ALT + P", hl.dsp.window.pin({ action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({}))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/wallpaper_picker.sh"))
 
--- Config Reload (Super + Shift + R)
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload && notify-send -a 'Hyprland' 'Config Reloaded' 'hyprland.lua applied successfully.'"))
+-- Config Reload (Super + R / Super + Shift + R)
+local reload_cmd = "hyprctl reload && notify-send -a 'Hyprland' 'Config Reloaded' 'hyprland.lua applied successfully.'"
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(reload_cmd))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(reload_cmd))
 
 -- Lock Screen (Super + Control + Shift + L)
 hl.bind(mainMod .. " + CTRL + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
@@ -285,6 +271,15 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
+-- Named workspaces: every letter except q (close), r (reload), v (clipboard), h/j/k/l (window nav), f (fullscreen), and b (reserved).
+local named_workspaces = { "a", "c", "d", "e", "g", "i", "m", "n", "o", "p", "s", "t", "u", "w", "x", "y", "z" }
+for _, letter in ipairs(named_workspaces) do
+    local ws = "name:" .. letter
+    hl.workspace_rule({ workspace = ws })
+    hl.bind(mainMod .. " + " .. letter:upper(),         hl.dsp.focus({ workspace = ws }))
+    hl.bind(mainMod .. " + SHIFT + " .. letter:upper(), hl.dsp.window.move({ workspace = ws }))
+end
+
 -- Workspace Mouse Scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
@@ -293,9 +288,11 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Screenshots
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/screenshot.sh --area"))
-hl.bind("Print", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/screenshot.sh --full"))
+-- Screenshots (Ctrl+Shift+4 like macOS/Raycast; Alt variant is an alias)
+local screenshot = home .. "/.config/hypr/scripts/screenshot.sh"
+hl.bind("CTRL + SHIFT + 4",       hl.dsp.exec_cmd(screenshot .. " --area"))
+hl.bind("CTRL + ALT + SHIFT + 4", hl.dsp.exec_cmd(screenshot .. " --area"))
+hl.bind("Print", hl.dsp.exec_cmd(screenshot .. " --full"))
 
 -- Audio & Brightness Controls
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
