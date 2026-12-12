@@ -29,7 +29,7 @@ path=(
 
   # OrbStack
   "$HOME/.orbstack/bin"
-
-"$HOME/go/bin"
+  "$HOME/.hunk/bin"
+  "$HOME/go/bin"
   $path
 )
