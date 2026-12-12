@@ -116,7 +116,7 @@ show-icon = true
 max-length = 35
 
 [modules.clock]
-format = "%a %b %d  %H:%M"
+format = "%a %b %d  %I:%M %p"
 
 [modules.volume]
 icon-muted = "ld-volume-x-symbolic"

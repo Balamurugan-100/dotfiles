@@ -1,10 +1,7 @@
 [[bar.layout]]
 monitor = "*"
 show = true
-left = [
-    "hyprland-workspaces",
-    "window-title",
-]
+left = ["hyprland-workspaces"]
 center = ["clock"]
 right = [
     "systray",
@@ -17,7 +14,11 @@ right = [
     "battery",
     "notifications",
     "dashboard",
+    "brightness",
 ]
 
 [modules.bluetooth]
 label-max-length = 12
+
+[wallpaper]
+engine-enabled = true
