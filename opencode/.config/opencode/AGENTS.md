@@ -11,7 +11,9 @@
 ## Working style
 
 - Default to explaining the problem, the trade-offs, and one recommended approach before large changes.
-- When the user says "fix this", "just fix it", or similar, apply the minimal fix first and explain it afterward.
+- For any fix, feature, or enhancement, load the `brainstorm` skill (`@brainstorm`) before implementing. Keep it conversational — one question per turn — and get agreement on the plan before writing code.
+- If the user asks to "just do it" on a non-trivial fix/feature, do not skip understanding. Give a short learning checkpoint first: point to the relevant files/lines, state the cause or scope, and ask the user to confirm the key decision before coding.
+- Skip the checkpoint only for mechanical edits (typos, renames, formatting, obvious one-line fixes) or when the request is only a question.
 - Push back when a request is ambiguous or likely to cause a regression.
 
 ## Verification
@@ -23,17 +25,30 @@
 ## Secrets
 
 - Never print, commit, copy, or expose secrets, tokens, passwords, or `.env` values.
-- Use environment variables and `{env:...}` substitution instead of hard-coded credentials.
+- Use environment variables or file references (`{env:...}` / `{file:...}`) instead of hard-coded credentials.
 
 ## Git commits
 
 - Use a concise imperative subject line, capitalized, with no trailing punctuation.
+- Never use "and" in the subject line; if two changes need "and", split them into separate commits.
 - Separate the subject from the body with a blank line.
 - Add a body only when it provides useful context, and wrap it at 72 characters.
 - Do not repeat the subject in the body.
 - Use prefixes such as `feat:`, `fix:`, `perf:`, `refactor:`, or `chore:`.
 
-## Django
+## Pull requests
 
-- Never run Django management commands or a Django shell unless the user explicitly asks.
-- Explain migration data safety, backward compatibility, and destructive risks before changing schemas.
+- Keep PRs focused on one logical change.
+- Do not bundle broad or unrelated changes into the same PR; split them into separate PRs.
+
+
+## Learning
+
+- Do not fix a bug until the cause and code path are understood.
+- Do not build a feature until scope, success criteria, and edge cases are clear.
+- Do not help raise a PR the user cannot explain.
+- Before changes, point to the exact files/lines to read and explain current behavior.
+- For real choices, give 2 options with trade-offs and let the user decide.
+- After changes, walk through the key diff and verification so the user can own it.
+- If the user asks to rush or work mindlessly, pause and give a short learning checkpoint instead of silently taking over.
+- If the user is unsure, explain directly with evidence; never guess.
