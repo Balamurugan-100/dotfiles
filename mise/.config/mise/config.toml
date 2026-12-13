@@ -22,7 +22,6 @@ atuin = "latest"
 fastfetch = "latest"
 "pipx:thefuck" = "latest"
 delta = "latest"
-opencode = { version = "2.2.6", allow_builds = ["@opencode/cli"] }
 
 
 [settings]

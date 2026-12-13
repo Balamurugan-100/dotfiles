@@ -10,10 +10,9 @@
 
 ## Working style
 
-- Default to explaining the problem, the trade-offs, and one recommended approach before large changes.
-- For any fix, feature, or enhancement, load the `brainstorm` skill (`@brainstorm`) before implementing. Keep it conversational — one question per turn — and get agreement on the plan before writing code.
-- If the user asks to "just do it" on a non-trivial fix/feature, do not skip understanding. Give a short learning checkpoint first: point to the relevant files/lines, state the cause or scope, and ask the user to confirm the key decision before coding.
-- Skip the checkpoint only for mechanical edits (typos, renames, formatting, obvious one-line fixes) or when the request is only a question.
+- Investigate first: read the relevant code and confirm the cause before changing anything.
+- For non-trivial work, give a short checkpoint covering the cause, the proposed fix, the success criteria, and the files involved, then proceed. Ask only when a real choice, missing requirement, or risk needs the user's decision.
+- Load the `brainstorm` skill (`@brainstorm`) when the work is ambiguous, high-risk, hard to undo, or the user asks to plan.
 - Push back when a request is ambiguous or likely to cause a regression.
 
 ## Verification

@@ -97,6 +97,16 @@ mac_packages=(
     opencode
 )
 
+# OpenCode's global AGENTS.md is owned by this repo; drop a leftover
+# skills-repo symlink so stow can claim it.
+if [[ -L "${HOME}/.config/opencode/AGENTS.md" ]]; then
+    rm -f "${HOME}/.config/opencode/AGENTS.md"
+fi
+
+# Initialize the pinned OpenCode skills submodule when the repository was
+# cloned without --recurse-submodules.
+git -C "${DOTFILES_DIR}" submodule update --init --depth 1
+
 for pkg in "${mac_packages[@]}"; do
     if [[ -d "${DOTFILES_DIR}/${pkg}" ]]; then
         info "Stowing ${pkg} → ~/..."
@@ -105,17 +115,6 @@ for pkg in "${mac_packages[@]}"; do
         warn "Package ${pkg} directory not found, skipping."
     fi
 done
-
-# OpenCode skills (kept in sync from the user's GitHub skills repo)
-OPENCODE_SKILLS_DIR="${HOME}/.local/share/opencode/skills/balamurugan-100"
-if [[ -d "${OPENCODE_SKILLS_DIR}/.git" ]]; then
-    info "Updating OpenCode skills..."
-    git -C "${OPENCODE_SKILLS_DIR}" pull --ff-only || warn "Could not update OpenCode skills"
-else
-    info "Cloning OpenCode skills..."
-    mkdir -p "$(dirname "${OPENCODE_SKILLS_DIR}")"
-    git clone --depth 1 https://github.com/Balamurugan-100/skills.git "${OPENCODE_SKILLS_DIR}" || warn "Could not clone OpenCode skills"
-fi
 
 # ── 5. Mise Polyglot Runtimes ─────────────────────────────────────────────────
 step "5. Installing mise tools from config..."

@@ -64,7 +64,7 @@ Both **Hyprland** (Linux) and **AeroSpace** (macOS) share identical ergonomics:
 To bootstrap the complete desktop environment (Hyprland, Wayle, Vicinae, Kitty, fonts, mise tools, wallpapers, and browser profiles):
 
 ```bash
-git clone https://github.com/your-username/dotfiles.git ~/dotfiles
+git clone --recurse-submodules https://github.com/your-username/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./hypr_install.sh
 ```
@@ -78,7 +78,7 @@ Or for base CLI tools and configs only:
 To bootstrap Homebrew, AeroSpace, Kitty, Raycast, Neovim, Zed, mise, and stowed configs:
 
 ```bash
-git clone https://github.com/your-username/dotfiles.git ~/dotfiles
+git clone --recurse-submodules https://github.com/your-username/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./mac_install.sh
 ```
@@ -95,12 +95,13 @@ opencode/.config/opencode/
 ├── cli.json              # Catppuccin Mocha theme, cursor, layout, keybinds
 ├── AGENTS.md             # Global engineering guidelines
 ├── agents/               # reviewer, query, and critical-dev agents
-└── commands/             # /review and /commit
+├── commands/             # /review and /commit
+└── skills/balamurugan-100/ # pinned skills submodule
 ```
 
-Skills are loaded from the [`Balamurugan-100/skills`](https://github.com/Balamurugan-100/skills) GitHub repo, cloned to `~/.local/share/opencode/skills/balamurugan-100`. The install scripts clone it on first run and `git pull` it on later runs; you can also update it manually with `git -C ~/.local/share/opencode/skills/balamurugan-100 pull --ff-only`.
+Skills are loaded from the [`Balamurugan-100/skills`](https://github.com/Balamurugan-100/skills) GitHub repo as a pinned Git submodule. Update it from the dotfiles root with `git submodule update --remote --merge opencode/.config/opencode/skills/balamurugan-100`, then commit the updated submodule pointer.
 
-The default model is `opencode/big-pickle`, which works without extra provider credentials. To use another provider, run `opencode auth login`, then update `model` in `opencode.json`.
+The default model is `openai/gpt-6-luna`. Authenticate the provider before using it, then update `model` in `opencode.json` to switch models.
 
 Launch it with <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> on Linux or <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> on macOS, or run the `oc` shell alias (auto-approve mode).
 
