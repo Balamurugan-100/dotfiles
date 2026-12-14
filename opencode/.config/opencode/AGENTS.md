@@ -8,6 +8,13 @@
 - Preserve existing behavior unless the task explicitly requires changing it.
 - Never invent files, APIs, dependencies, or tool output.
 
+## Response style
+
+- Format responses for easy scanning with clear Markdown.
+- Use short paragraphs and headings or bullets when they improve readability.
+- Use fenced code blocks for commands and code; avoid walls of text.
+- Keep answers concise and put the key result first.
+
 ## Working style
 
 - Investigate first: read the relevant code and confirm the cause before changing anything.

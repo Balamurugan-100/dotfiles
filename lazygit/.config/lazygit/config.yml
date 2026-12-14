@@ -1,7 +1,5 @@
 os:
-  editPreset: 'nvim'
-  editCommandTemplate: "{{editor}} {{filename}}"
-  shell: "zsh"
+  editPreset: 'zed'
 gui:
   theme:
     activeBorderColor:
